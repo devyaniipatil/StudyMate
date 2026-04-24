@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>StudyMate Resources</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f4f6f9;
+        }
+
+        /* Header */
+        header {
+            background: #4a00e0;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-size: 22px;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            background: #222;
+        }
+
+        nav button {
+            background: none;
+            color: white;
+            border: none;
+            padding: 12px 15px;
+            cursor: pointer;
+        }
+
+        nav button:hover {
+            background: #4a00e0;
+        }
+
+        /* Content */
+        .container {
+            padding: 20px;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .active {
+            display: block;
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 10px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .card a {
+            display: block;
+            margin: 5px 0;
+            color: #4a00e0;
+            text-decoration: none;
+        }
+
+        .card a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        📚 StudyMate Resource Hub
+    </header>
+
+    <nav>
+
+        <button onclick="showSection('class10')">Class 10</button>
+
+
+
+    </nav>
+
+    <div class="container">
+
+         <!-- CLASS 10 -->
+            <div id="class10" class="section">
+                <h2>Class 10 Resources </h2>
+
+                <div class="card">
+                    <h3>📘 Notes</h3>
+                    <a href="https://share.google/Y793WAjBuTjYfxGMB">Maths Notes</a>
+                    <a href="https://share.google/2WImVFUokCEa9wRJr">Science Notes</a>
+                    <a href="https://share.google/gmYRYluwrkQX3NZFL">Social Science</a>
+                    <a href="https://share.google/K47RWelzSacXSqkyV">English Notes</a>
+                </div>
+
+                <div class="card">
+                    <h3>📄 Books / PDFs</h3>
+                    <a href="https://share.google/ZAeaeK8ROuImUJbLr">NCERT Books</a>
+                </div>
+
+                <div class="card">
+                    <h3>❓ Important Questions</h3>
+                    <a href="https://share.google/LmIljtXp44jtUqgpR">Most Rpeated Questions</a>
+                    <a href="https://share.google/79KL7NcBmHE0yrnHF">Maths Questions</a>
+                    <a href="https://share.google/IAY1kyjvFCSbLwc3P">Science Questions</a>
+                    <a href="https://share.google/nYSIuOBQTymj0FDBi">English Questions</a>
+                </div>
+            </div>
+
+
+
+            <script>
+                function showSection(sectionId) {
+                    let sections = document.querySelectorAll('.section');
+                    sections.forEach(section => section.classList.remove('active'));
+                    document.getElementById(sectionId).classList.add('active');
+                }
+            </script>
+
+
+</body>
+
+</html>

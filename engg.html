@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>StudyMate Resources</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f4f6f9;
+        }
+
+        /* Header */
+        header {
+            background: #4a00e0;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-size: 22px;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            background: #222;
+        }
+
+        nav button {
+            background: none;
+            color: white;
+            border: none;
+            padding: 12px 15px;
+            cursor: pointer;
+        }
+
+        nav button:hover {
+            background: #4a00e0;
+        }
+
+        /* Content */
+        .container {
+            padding: 20px;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .active {
+            display: block;
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 10px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .card a {
+            display: block;
+            margin: 5px 0;
+            color: #4a00e0;
+            text-decoration: none;
+        }
+
+        .card a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        📚 StudyMate Resource Hub
+    </header>
+
+    <nav>
+        <button onclick="showSection('cse')">CSE Engineering</button>
+    </nav>
+
+    <div class="container">
+
+
+
+
+
+        <!-- CSE Engineering First Year -->
+        <div id="cse" class="section">
+            <h2>CSE Engineering Resources (Amravati University)</h2>
+
+            <div class="card">
+                <h3>📘 Sem-I Subjects</h3>
+                <p>
+                    Applied Mathematics-I,Environmental Studies,Computer Programming,Problem Solving Techniques,Computer
+                    Fundamentals,Professional Communication Skills
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>📘 Sem-I Notes</h3>
+                <a href="#">Applied Mathematics-I Notes</a>
+                <a href="#">Environmental Studies Notes</a>
+                <a href="#">Computer Programming Notes</a>
+                <a href="#">Problem Solving Techniques Notes</a>
+                <a href="#">Computer Fundamentals Notes</a>
+                <a href="#">Professional Communoication Skills Notes</a>
+            </div>
+
+            <div class="card">
+                <h3>📘 Sem-II Subjects</h3>
+                <p>
+                    Applied Mathematics-II, Applied Physics,Object Oriented Programming(Java),Digital
+                    Electronics,Introduction to Data Analysis and Indian Knowledge System
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>📘 Sem-II Notes</h3>
+                <a href="#">Applied Mathematics-II Notes</a>
+                <a href="#">Applied Physics Notes</a>
+                <a href="#">Object Oriented Programming(Java) Notes</a>
+                <a href="#">Digital Electronics Notes</a>
+                <a href="#">Introduction to Data Analysis Notes</a>
+                <a href="#">Indian Knowledge System Notes</a>
+            </div>
+
+        </div>
+
+        <script>
+            function showSection(sectionId) {
+                let sections = document.querySelectorAll('.section');
+                sections.forEach(section => section.classList.remove('active'));
+                document.getElementById(sectionId).classList.add('active');
+            }
+        </script>
+
+</body>
+
+</html>

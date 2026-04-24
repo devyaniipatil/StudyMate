@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>StudyMate</title>
+
+    <style>
+        body {
+            font-family: 'poppins', sans-serif;
+            margin: 0;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            justify-content:center;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            padding: 25px;
+            font-size: 32px;
+            font-weight: bold;
+        }
+
+        /* ✨ Animated Tagline */
+        .tagline {
+            font-size: 16px;
+            font-weight: normal;
+            margin-top: 8px;
+            color: #ebebed;
+            overflow: hidden;
+            white-space: nowrap;
+            border-right: 3px solid white;
+            width: 0;
+            margin-left: auto;
+            margin-right: auto;
+            animation: typing 4s steps(40, end) forwards,
+                blink 0.8s infinite;
+        }
+
+        @keyframes typing {
+            from {
+                width: 0
+            }
+
+            to {
+                width: 320px
+            }
+        }
+
+        @keyframes blink {
+            50% {
+                border-color: transparent
+            }
+        }
+
+        .container {
+            display: flex;
+            justify-content:center;
+            align-items: center;
+            height: 85vh;
+        }
+
+        .card {
+            background: white;
+            width: 350px;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            animation: fadeIn 1s ease-in-out;
+     justify-content:center;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .intro {
+            font-size: 16px;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin: 15px 0 8px;
+            color: #333;
+                justify-content:center;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            margin: 5px;
+            border: none;
+            border-radius: 20px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+        }
+
+        .active {
+            border: 2px solid #333;
+        }
+
+        select {
+            width: 90%;
+            padding: 10px;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+            margin-top: 5px;
+            outline: none;
+        }
+
+        #engineeringOptions {
+            display: none;
+            margin-top: 15px;
+        }
+
+        .branch-box {
+            background: #f1f3ff;
+            padding: 10px;
+            border-radius: 10px;
+            color: #764ba2;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <header>
+        📚 STUDY MATE
+        <div class="tagline">WELCOME TO STUDYMATE,YOUR LEARNING BUDDY..... 📖</div>
+    </header>
+
+    <div class="container">
+    <div class="card">
+
+        <div class="intro">Your smart learning partner 🚀</div>
+
+        <!-- Board -->
+        <div class="section-title">Select Board</div>
+        <button class="btn" onclick="selectBoard(this, 'State Board')">State Board</button>
+        <button class="btn" onclick="selectBoard(this, 'NCERT')">NCERT</button>
+
+        <!-- Class -->
+        <div class="section-title">Select Class</div>
+        <select id="classSelect" onchange="checkClass()">
+            <option value="">Select your class</option>
+            <option>Class 9</option>
+            <option>Class 10</option>
+            <option>Class 11</option>
+            <option>Class 12</option>
+            <option value="engineering">1st Year Engineering</option>
+        </select>
+
+        <!-- Engineering -->
+        <div id="engineeringOptions">
+            <div class="section-title">Branch</div>
+            <div class="branch-box">Computer Science (CSE)</div>
+
+            <div class="section-title">Semester</div>
+            <select id="semester">
+                <option value="">Select Semester</option>
+                <option>Semester 1</option>
+                <option>Semester 2</option>
+            </select>
+        </div>
+
+        <!-- Submit -->
+        <button class="btn" onclick="submitForm()">Submit</button>
+         <br>
+        <button class="btn" onclick="openlast()">More About Us</button>
+    </div>
+    </div>
+    </div>
+
+   </div>
+
+   
+    <script>
+        let selectedBoard = "";
+
+        function selectBoard(button, board) {
+            selectedBoard = board;
+
+            let buttons = document.querySelectorAll(".btn");
+            buttons.forEach(btn => btn.classList.remove("active"));
+
+            button.classList.add("active");
+        }
+
+        function checkClass() {
+            var selected = document.getElementById("classSelect").value;
+            var engOptions = document.getElementById("engineeringOptions");
+
+            if (selected === "engineering") {
+                engOptions.style.display = "block";
+            } else {
+                engOptions.style.display = "none";
+            }
+        }
+
+        function submitForm() {
+            let selectedClass = document.getElementById("classSelect").value;
+            let semester = document.getElementById("semester").value;
+
+            if (!selectedBoard || !selectedClass) {
+                alert("Please select all fields!");
+                return;
+            }
+
+           else if (selectedClass === "Class 9") {
+                window.location.href = "n.html";
+            }
+            else if (selectedClass === "Class 10") {
+                window.location.href = "ten.html";
+            }
+            else if (selectedClass === "Class 11") {
+                window.location.href = "11.html";
+            }
+            else if (selectedClass === "Class 12") {
+                window.location.href = "12.html";
+            }
+            else {
+                window.location.href = "engg.html";
+            }
+            localStorage.setItem("board", selectedBoard);
+            localStorage.setItem("class", selectedClass);
+            localStorage.setItem("semester", semester);
+
+        }
+           function openlast(){
+          window.location.href = "last.html";
+               }
+    </script>
+
+</body>
+
+</html>
